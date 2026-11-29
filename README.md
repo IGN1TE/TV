@@ -338,9 +338,10 @@ Retro Arcade now allows an app ID to be entered for an emulator already installe
 - Before installation, the bridge rechecks the latest release tag, downloads the package, verifies SHA-256 and then invokes `ares-install`.
 - Custom HTTPS manifest updates remain available.
 - The GitHub updater requires the updated `hallowos_bridge.py` to be running on the Mac.
-- A GitHub release publishing workflow is supplied in `.github/workflows/release.yml`; the app source must be synced into the repository root before tagging a release.
+- A GitHub release publishing workflow is supplied in `.github/workflows/release.yml`.
+- The app source is now present in the repository root on `main` (`appinfo.json`, `index.html`, `styles.css`, `app.js`, and `hallowos_bridge.py`).
 - The updater expects release assets named `HallowOS-VERSION.ipk` and `HallowOS-VERSION.ipk.sha256`.
-- The current repository previously contained the showcase site only; sync this app folder into the repository root before creating the first `v3.1.0` tag. The workflow file has been added to the GitHub repository.
+- Before publishing, ensure the icon referenced by `appinfo.json` exists at `assets/icon.png`; the current GitHub file check did not find that asset.
 
 
 ## 3.2.0 — Update safety and remote validation
@@ -350,4 +351,4 @@ Retro Arcade now allows an app ID to be entered for an emulator already installe
 - Before installing a GitHub update, the Mac bridge attempts to fetch the currently installed version's published IPK and SHA-256 sidecar from the official `IGN1TE/TV` release, verifies the digest, and caches it as the last-known-good package. If that exact release is not published, settings backup still proceeds and the UI reports that no binary rollback package was cached.
 - Update Center can check for the cached recovery package and request reinstallation. The webOS package manager may reject downgrades; the bridge reports that honestly. If HallowOS cannot launch, the cached IPK is at `~/HallowOS-Install-Queue/hallowos-last-known-good.ipk` on the Mac and can be reinstalled manually with `ares-install --device lg-tv <path>`.
 - Remote Hub includes a local focusability audit and a manual Magic Remote test checklist. This is not a physical remote certification; actual arrow, wheel, OK and Back behaviour must be checked on the TV.
-- Validation covers JavaScript syntax, Python syntax, HTML parsing, duplicate IDs and ZIP integrity. TV installation, downgrade acceptance and physical Magic Remote operation are not claimed as tested.
+- The release workflow now checks the app entry point, stylesheet, JavaScript, referenced icon, and tag/version match before packaging. TV installation, downgrade acceptance and physical Magic Remote operation are not claimed as tested.
