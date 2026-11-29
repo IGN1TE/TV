@@ -26,6 +26,16 @@ jobs:
           d=json.load(open('appinfo.json'))
           assert d['id']=='com.ign1te.hallowos'
           assert d['version']
+          from pathlib import Path
+          assert Path(d['main']).is_file(), f"Missing app entry point: {d['main']}"
+          assert Path('styles.css').is_file()
+          assert Path('app.js').is_file()
+          assert Path(d['icon']).is_file(), f"Missing app icon: {d['icon']}"
+          import os
+          if os.environ.get('GITHUB_REF_TYPE') == 'tag':
+              expected = 'v' + d['version']
+              actual = os.environ.get('GITHUB_REF_NAME')
+              assert actual == expected, f"Tag {actual} does not match app version {expected}"
           print('Validated', d['id'], d['version'])
           PY
       - name: Package webOS app
