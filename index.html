@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HallowOS</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="ambient"></div>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">H</span><span>HALLOW<span class="muted">OS</span></span></div>
+  <nav aria-label="Main navigation">
+    <button class="nav active" data-page="home" aria-label="Home">⌂</button>
+    <button class="nav" data-page="launcher" aria-label="Home Launcher">✦</button>
+    <button class="nav" data-page="apps" aria-label="Apps">▦</button>
+    <button class="nav" data-page="store" aria-label="App Store">＋</button>
+    <button class="nav" data-page="install" aria-label="Package Installer">⇧</button>
+    <button class="nav" data-page="updates" aria-label="Update Center">⟳</button>
+    <button class="nav" data-page="settings" aria-label="Settings">⚙</button>
+    <button class="nav" data-page="security" aria-label="Security">⬡</button>
+    <button class="nav" data-page="network" aria-label="Network">⌘</button>
+    <button class="nav" data-page="system" aria-label="System">◇</button>
+    <button class="nav" data-page="command" aria-label="Command Centre">▣</button>
+    <button class="nav" data-page="media" aria-label="Media Center">♫</button>
+    <button class="nav" data-page="remote" aria-label="Remote Hub">▣</button>
+    <button class="nav" data-page="gaming" aria-label="Steam Gaming Hub">🎮</button>
+    <button class="nav" data-page="performance" aria-label="Performance Center">⚡</button>
+    <button class="nav" data-page="homeplus" aria-label="Home Studio">⌂+</button>
+    <button class="nav" data-page="discover" aria-label="Repository Manager">▤</button>
+    <button class="nav" data-page="gamecenter" aria-label="Gaming Center">🎮+</button>
+    <button class="nav" data-page="entertainment" aria-label="Entertainment Center">▶</button>
+    <button class="nav" data-page="control" aria-label="Control Center">⚙+</button>
+    <button class="nav" data-page="smarthome" aria-label="Smart Home Hub">⌂⌁</button>
+    <button class="nav" data-page="backup" aria-label="Backup and Restore">⇅</button>
+  </nav>
+  <div class="status"><button id="quick-panel-open" class="palette-trigger" aria-label="Open quick settings">☷ <span>QUICK</span></button><button id="palette-open" class="palette-trigger" aria-label="Open command palette">⌕ <span>COMMAND</span></button><span class="wifi">⌁</span><span id="connection-label">WEBOS APP</span><span class="status-dot"></span></div>
+</header>
+<main>
+  <section class="hero"><div class="hero-copy"><p class="eyebrow">YOUR TV. YOUR CONTROL.</p><h1 id="page-title">Welcome home.</h1><p class="sub" id="page-subtitle">Everything you use, one place.</p></div><div class="wave"></div></section>
+  <section class="page active" id="page-home">
+    <section class="home-welcome">
+      <div><span class="eyebrow">HALLOWOS HOME</span><h2>Everything, one place.</h2><p id="home-greeting">Your entertainment hub is ready.</p></div>
+      <div class="home-actions"><button class="home-action-primary" data-go="launcher">✦ Open launcher</button><button class="home-action-secondary" id="home-quick-open">☷ Quick settings</button></div>
+    </section>
+    <section class="tiles">
+      <button class="tile tile-apps" data-home-tile="apps" data-go="launcher"><span class="tile-icon">▦</span><span class="tile-label">APP LIBRARY</span></button>
+      <button class="tile tile-settings" data-home-tile="settings" data-go="settings"><span class="tile-icon">⚙</span><span class="tile-label">SETTINGS</span></button>
+      <button class="tile tile-terminal" data-home-tile="store" data-go="store"><span class="tile-icon">›_</span><span class="tile-label">APP STORE</span></button>
+      <button class="tile tile-logs" data-home-tile="activity" data-go="activity"><span class="tile-icon">▤</span><span class="tile-label">ACTIVITY LOG</span></button>
+      <button class="tile tile-network" data-home-tile="network" data-go="network"><span class="tile-icon">⌘</span><span class="tile-label">NETWORK</span></button>
+    </section>
+
+    <section class="dashboard-widgets" id="dashboard-widgets">
+      <article class="dashboard-widget dashboard-clock"><span class="eyebrow">LOCAL TIME</span><b id="dashboard-time">--:--</b><small id="dashboard-date">Loading date…</small></article>
+      <article class="dashboard-widget"><span class="eyebrow">APP LIBRARY</span><b id="dashboard-app-total">Not scanned</b><small>Installed apps reported by webOS</small><button class="dashboard-link" data-go="apps">Open app manager ↗</button></article>
+      <article class="dashboard-widget"><span class="eyebrow">CONNECTION</span><b id="dashboard-online">Checking…</b><small id="dashboard-online-detail">Browser connectivity indicator</small><button class="dashboard-link" data-go="network">Network tools ↗</button></article>\n      <article class="dashboard-widget"><span class="eyebrow">QUICK CONTROLS</span><div class="dashboard-quick"><button data-go="remote">Remote Hub</button><button data-go="media">Media Center</button><button data-go="performance">Performance</button><button data-go="command">Command Centre</button></div></article>
+    </section>
+    <section class="entertainment-shelf">
+      <div class="shelf-heading"><div><span class="eyebrow">YOUR ENTERTAINMENT</span><h3>Pick up where you left off</h3></div><button class="text-action" data-go="entertainment">All entertainment ↗</button></div>
+      <div class="entertainment-cards">
+        <button class="entertainment-card card-stream" data-go="apps"><span class="entertainment-icon">▶</span><b>Streaming apps</b><small>Open your installed TV apps</small></button>
+        <button class="entertainment-card card-media" data-go="media"><span class="entertainment-icon">♫</span><b>Media Center</b><small>Your local media shortcuts</small></button>
+        <button class="entertainment-card card-gaming" data-go="gaming"><span class="entertainment-icon">🎮</span><b>PC Gaming</b><small>Moonlight & Sunshine setup</small></button>
+        <button class="entertainment-card card-library" data-go="gamecenter"><span class="entertainment-icon">▦</span><b>Game Library</b><small>Gaming and retro hub</small></button>
+      </div>
+      <div class="recent-strip"><span class="eyebrow">RECENTLY OPENED</span><div id="home-recent-apps" class="home-recent-apps"><span class="empty-note">Your launched apps will appear here.</span></div></div>
+    </section>
+    <section class="lower">
+      <article class="panel app-panel"><div class="panel-heading"><span>FAVOURITES</span><span class="panel-kicker">QUICK LAUNCH</span></div><div class="app-grid" id="favourites">
+        <button class="app app-red" data-launch="com.webos.app.youtube">▶</button><button class="app app-blue" data-launch="com.webos.app.photovideo">▧</button><button class="app app-purple" data-launch="com.webos.app.music">♫</button><button class="app app-teal" data-go="apps">♧</button>
+        <button class="app app-indigo" data-go="apps">▣</button><button class="app app-cyan" data-go="network">☁</button><button class="app app-gold" data-go="files">▱</button><button class="app app-pink" data-go="apps">▦</button>
+      </div><p class="micro">Shortcuts are configurable; unavailable app IDs will show a launch message.</p></article>
+      <article class="panel log-panel"><div class="panel-heading"><span>LIVE ACTIVITY</span><span class="live"><i></i> LOCAL</span></div><div class="terminal-lines" id="activity-log"><p><b>›</b> HallowOS 3.2.0 initialized</p><p><b>›</b> Directional remote navigation ready</p><p><b>›</b> Checking webOS app bridge…</p><p><b>›</b> System files untouched</p></div></article>
+      <article class="panel service-panel"><div class="panel-heading"><span>SERVICE STATUS</span><span class="panel-kicker">LIVE CHECKS</span></div>
+        <div class="service"><i class="green"></i><span>Launcher UI</span><strong>READY</strong></div><div class="service"><i class="green"></i><span>Remote controls</span><strong>READY</strong></div><div class="service"><i class="yellow" id="app-bridge-dot"></i><span>App manager</span><strong id="app-bridge-status">CHECKING</strong></div><div class="service"><i class="red"></i><span>Root access</span><strong>NOT ACTIVE</strong></div>
+      </article>
+      <article class="panel network-panel"><div class="panel-heading"><span>CONNECTION</span><span class="live"><i></i> LOCAL</span></div><div class="network-symbol">⌁</div>
+        <div class="meter"><span>App bridge</span><div><i id="bridge-meter" style="width:12%"></i></div></div><div class="meter"><span>Internet</span><div><i style="width:0%"></i></div></div><p class="micro">Live network telemetry is not exposed to this prototype yet.</p>
+      </article>
+    </section>
+  </section>
+
+  <section class="page" id="page-launcher">
+    <div class="section-head"><div><h2>Home Launcher</h2><p>Your personal TV home screen. Pin apps, arrange favourites and jump back into recent apps.</p></div><span class="pill">LAUNCHER 2.0</span></div>
+    <div class="launcher-toolbar">
+      <label class="launcher-search">⌕ <input id="launcher-search" type="search" placeholder="Search your apps and favourites…"></label>
+      <button class="store-details-btn" id="launcher-refresh">↻ Refresh apps</button>
+      <button class="store-cta" id="launcher-add-manual">＋ Add app ID</button>
+    </div>
+    <div class="launcher-layout">
+      <div class="launcher-main">
+        <div class="launcher-heading"><div><h3>My favourites</h3><p>Use the arrows to arrange your pinned apps.</p></div><span class="panel-kicker" id="launcher-fav-count">0 PINNED</span></div>
+        <div id="launcher-favourites" class="launcher-favourites"><div class="empty-state">Pin apps from the app library or add an app ID to get started.</div></div>
+        <div class="launcher-heading launcher-subhead"><div><h3>All installed apps</h3><p>Choose an app to launch or pin it to favourites.</p></div><span class="panel-kicker" id="launcher-app-count">NOT SCANNED</span></div>
+        <div id="launcher-all-apps" class="launcher-all-apps"><div class="empty-state">Select Refresh apps to request the installed app list from webOS.</div></div>
+      </div>
+      <aside class="launcher-sidebar">
+        <div class="launcher-widget"><div class="launcher-heading"><h3>Recently opened</h3><button class="text-action" id="launcher-clear-recent">Clear</button></div><div id="launcher-recent" class="launcher-recent"><p class="empty-note">Apps you launch will appear here.</p></div></div>
+        <div class="launcher-widget launcher-tips"><span class="eyebrow">REMOTE READY</span><h3>Built for the big screen</h3><p>Navigate with your Magic Remote or keyboard. Focusable cards and large controls make the launcher easy to use from the sofa.</p><div class="launcher-tip-line">✦ <span>Favourites are saved on this TV</span></div><div class="launcher-tip-line">↻ <span>Installed app list may depend on webOS permissions</span></div></div>
+        <div class="launcher-widget"><h3>Quick add</h3><p class="launcher-muted">Know an installed webOS app ID? Add it directly.</p><input id="launcher-manual-id" class="launcher-id-input" placeholder="com.example.app"><button class="store-cta full-width" id="launcher-manual-save">Pin app ID</button></div>
+      </aside>
+    </div>
+  </section>
+  <section class="page" id="page-apps">
+    <div class="section-head"><div><h2>App library</h2><p>Installed apps reported by webOS, if app-manager access is available.</p></div><button class="action" id="refresh-apps">↻ Refresh apps</button></div>
+    <div class="app-toolbar"><input id="app-search" type="search" placeholder="Search installed apps…" aria-label="Search apps"><select id="app-category" aria-label="Filter apps by category"><option value="all">All categories</option><option value="Streaming">Streaming</option><option value="Media">Media</option><option value="Games">Games</option><option value="Utilities">Utilities</option><option value="Other">Other</option></select><label class="app-hidden-toggle"><input type="checkbox" id="app-show-hidden"> Show hidden</label><span id="app-count" class="pill">Waiting for TV</span></div>
+    <div class="installed-grid" id="installed-apps"><div class="empty-state">Checking whether this app can read the installed-app list…</div></div>
+    <div class="app-profile-panel">
+      <div class="section-head"><div><h3>Launch Profiles</h3><p>Save app IDs you trust and launch them with one click. Profiles stay local to HallowOS.</p></div><span class="pill">QUICK LAUNCH</span></div>
+      <div class="app-profile-form"><input id="profile-name" type="text" maxlength="40" placeholder="Profile name (e.g. YouTube)"><input id="profile-app-id" type="text" maxlength="160" placeholder="webOS app ID (e.g. com.webos.app.youtube)"><button class="store-cta" id="profile-add">＋ Save profile</button></div>
+      <div id="app-profiles" class="app-profiles"><p class="empty-note">No launch profiles saved yet.</p></div>
+      <p class="micro">Only use app IDs from apps you trust. A saved profile does not install an app or bypass webOS permissions.</p>
+    </div>
+  </section>
+
+  <section class="page" id="page-store">
+    <div class="store-hero">
+      <div class="store-hero-copy"><span class="eyebrow">HALLOWOS DISCOVERY</span><h2>Find your next favourite.</h2><p>Browse TV apps, media tools and community projects in one place.</p><div class="store-hero-actions"><button class="store-cta" data-page-jump="apps">My installed apps</button><button class="store-quiet" data-page-jump="install">Install an IPK ↗</button></div></div>
+      <div class="store-hero-art"><div class="store-orbit orbit-one"></div><div class="store-orbit orbit-two"></div><div class="store-feature-icon">✦</div><span class="store-art-caption">DISCOVER · LAUNCH · EXPLORE</span></div>
+    </div>
+    <div class="store-toolbar store-toolbar-polished">
+      <input id="store-search" type="search" placeholder="Search apps, categories or providers…" aria-label="Search store">
+      <select id="store-sort" aria-label="Sort apps"><option value="featured">Featured first</option><option value="az">Name A–Z</option><option value="category">Category</option><option value="status">Availability</option></select>
+      <button class="store-favourites-toggle" id="store-favourites">♡ Favourites <span id="store-fav-count">0</span></button>
+      <button class="store-details-btn" id="store-check-installed">↻ Check TV apps</button>
+    </div>
+    <div class="store-mode-tabs" id="store-mode-tabs">
+      <button class="store-mode active" data-store-mode="discover">Discover</button>
+      <button class="store-mode" data-store-mode="tv">TV apps</button>
+      <button class="store-mode" data-store-mode="community">Community</button>
+      <button class="store-mode" data-store-mode="experimental">Experimental</button>
+    </div>
+    <div class="store-feature-strip">
+      <div><span class="eyebrow">HALLOWOS STORE 2.1</span><b>One library. Clear compatibility notes.</b><small>Browse launch shortcuts, official app destinations and community projects without confusing them for verified install packages.</small></div>
+      <div class="store-feature-stat"><strong id="store-curated-count">12</strong><span>CURATED LISTINGS</span></div>
+    </div>
+    <div class="store-filter-strip" id="store-filters">
+      <button class="filter active" data-filter="All">Discover</button>
+      <button class="filter" data-filter="Streaming">Streaming</button>
+      <button class="filter" data-filter="Media">Media</button>
+      <button class="filter" data-filter="Utilities">Utilities</button>
+      <button class="filter" data-filter="Games">Gaming</button>
+    </div>
+    <div class="store-section-title"><div><h3 id="store-section-heading">Featured apps</h3><p id="store-result-count">Curated for your big screen</p></div><span class="pill">CATALOG</span></div>
+    <div class="catalog-grid store-grid-polished" id="store-catalog"></div>
+    <div class="repo-manager">
+      <div class="repo-heading"><div><h3>Live repositories</h3><p>Add a trusted HTTPS repository manifest to populate installable packages.</p></div><button class="store-details-btn" id="repo-refresh">Refresh catalog</button></div>
+      <div class="repo-add-row"><input id="repo-url" type="url" placeholder="https://example.com/hallowos-repo.json" aria-label="Repository manifest URL"><button class="store-cta" id="repo-add">Add repository</button></div>
+      <div id="repo-list" class="repo-list"><span class="store-status">Connect the Mac install bridge to manage repositories.</span></div>
+      <div class="store-section-title"><div><h3>Available packages</h3><p id="remote-result-count">No repository catalog loaded</p></div><span class="pill">LIVE SOURCES</span></div>
+      <div class="remote-store-toolbar"><input id="remote-search" type="search" placeholder="Search repository packages…" aria-label="Search repository packages"><select id="remote-sort"><option value="name">Name A–Z</option><option value="category">Category</option><option value="version">Version</option></select></div>
+      <div id="remote-catalog" class="catalog-grid store-grid-polished"><div class="empty-state catalog-empty">Add a trusted repository and refresh to see packages.</div></div>
+    </div>
+    <div class="store-footnote"><span>ⓘ</span> Catalog entries are discovery links, not guarantees of TV compatibility. Package installation is available for trusted IPK files through your private Mac bridge.</div>
+    <div class="store-detail-backdrop" id="store-detail" hidden><div class="store-detail-card" role="dialog" aria-modal="true" aria-labelledby="store-detail-title"><button class="store-detail-close" id="store-detail-close" aria-label="Close details">×</button><div id="store-detail-content"></div></div></div>
+  </section>
+
+  <section class="page" id="page-install">
+    <div class="section-head"><div><h2>Package Installer</h2><p>Install webOS IPK packages through your Mac's local developer bridge.</p></div><span class="pill">LOCAL BRIDGE</span></div>
+    <div class="install-layout">
+      <div class="install-panel">
+        <span class="eyebrow">CONNECTION</span><h3>Mac install bridge</h3>
+        <label>Mac IP address<input id="bridge-host" type="text" placeholder="192.168.2.x"></label>
+        <label>Bridge port<input id="bridge-port" type="number" value="8765"></label>
+        <label>Access token<input id="bridge-token" type="password" placeholder="Paste token from bridge window"></label>
+        <button class="primary-action" id="bridge-test">Test connection</button>
+        <p id="bridge-status" class="bridge-status">Not connected</p>
+      </div>
+      <div class="install-panel">
+        <span class="eyebrow">PACKAGE</span><h3>Install an IPK</h3>
+        <p>Select a trusted webOS <b>.ipk</b> package. HallowOS sends it to your Mac, which runs the webOS CLI installer for your registered <b>lg-tv</b> device.</p>
+        <input id="ipk-file" type="file" accept=".ipk,application/octet-stream">
+        <button class="primary-action" id="ipk-install">Upload &amp; install package</button>
+        <p id="install-status" class="bridge-status">No package selected</p>
+      </div>
+    </div>
+    <p class="catalog-note">Only install packages from sources you trust. This bridge is intended for your private home network and requires a random access token. It does not bypass webOS security or grant root access.</p>
+  </section>
+
+  <section class="page" id="page-updates">
+    <div class="section-head"><div><h2>Update Center</h2><p>Check trusted release manifests and install verified HallowOS updates through your Mac bridge.</p></div><span class="pill">UPDATE MANAGER</span></div>
+    <div class="updates-hero">
+      <div class="updates-current"><span class="eyebrow">CURRENT BUILD</span><div class="updates-version" id="updates-current-version">3.2.0</div><p>HallowOS · com.ign1te.hallowos</p><span class="update-status-pill" id="updates-state">READY TO CHECK</span></div>
+      <div class="updates-check"><h3>GitHub updater</h3><p>Check the latest published HallowOS release from your GitHub repository. Installation is verified by SHA-256 through your Mac bridge.</p><div class="updates-actions"><button class="store-cta" id="updates-github-check">↻ Check GitHub for updates</button><button class="store-details-btn" id="updates-github-repo">Open GitHub repository ↗</button></div><p id="updates-github-status" class="bridge-status">Repository: IGN1TE/TV · Waiting for check.</p><div class="updates-actions"><button class="store-details-btn" id="updates-rollback-check">↶ Check recovery package</button><button class="store-details-btn" id="updates-rollback-run" disabled>Rollback last update</button></div><p id="updates-rollback-status" class="bridge-status">A recovery package is cached by the Mac bridge only after a verified update backup is available.</p><div class="updates-manual-divider">OR USE A CUSTOM RELEASE MANIFEST</div><label>Release manifest URL<input id="updates-manifest-url" type="url" placeholder="https://example.com/hallowos/latest.json"></label><div class="updates-actions"><button class="store-details-btn" id="updates-check-btn">↻ Check for updates</button><button class="store-details-btn" id="updates-forget-btn">Clear saved URL</button></div><p id="updates-check-status" class="bridge-status">No update check performed yet.</p></div>
+    </div>
+    <div class="updates-result" id="updates-result"><div class="empty-state">No release information yet. Add a trusted manifest URL and check for updates.</div></div>
+    <div class="updates-bridge-note"><span class="eyebrow">INSTALL REQUIREMENTS</span><h3>Mac developer bridge</h3><p>Install uses the same Mac IP, port and access token configured under Package Installer. The bridge must be running, webOS CLI must be configured, and the TV must be reachable. Installation replaces the HallowOS app package; it does not root the TV or change LG's stock launcher.</p><button class="store-details-btn" data-page-jump="install">Open Package Installer</button></div>
+    <div class="updates-safety"><b>Release manifest format</b><p>JSON with <code>id</code>, <code>version</code>, <code>package_url</code>, <code>sha256</code>, and optional <code>release_notes</code>. The package URL must be HTTPS on the same host as the manifest. Only <code>com.ign1te.hallowos</code> is accepted here.</p></div>
+  </section>
+  <section class="page" id="page-retro">
+    <div class="section-head"><div><h2>Retro Arcade</h2><p>Your classic game collection, emulator profiles and controller setup.</p></div><span class="pill">ARCADE HUB</span></div>
+    <div class="retro-hero retro-hero-full"><div><span class="eyebrow">CLASSIC GAMING · ONE LIBRARY</span><h3>Your games. Your generations.</h3><p>Build a personal library, pair each system with an installed emulator and jump straight into your gaming setup.</p><div class="retro-hero-actions"><button class="store-cta" data-retro-tab="library">Open game library</button><button class="store-quiet" data-retro-tab="systems">Emulator setup</button></div></div><div class="retro-orbit">🎮</div></div>
+    <div class="retro-stats">
+      <div class="retro-stat"><strong id="retro-game-count">0</strong><span>GAMES IN LIBRARY</span></div>
+      <div class="retro-stat"><strong id="retro-system-count">15</strong><span>SYSTEMS</span></div>
+      <div class="retro-stat"><strong id="retro-fav-count">0</strong><span>FAVOURITES</span></div>
+      <div class="retro-stat"><strong id="retro-recent-count">0</strong><span>RECENTLY PLAYED</span></div>
+    </div>
+    <div class="retro-tabs" id="retro-tabs">
+      <button class="retro-tab active" data-retro-tab="library">Game Library</button>
+      <button class="retro-tab" data-retro-tab="systems">Systems &amp; Emulators</button>
+      <button class="retro-tab" data-retro-tab="controller">Controller Setup</button>
+      <button class="retro-tab" data-retro-tab="activity">Play Activity</button>
+    </div>
+    <div class="retro-panel active" id="retro-panel-library">
+      <div class="retro-toolbar">
+        <input id="retro-search" type="search" placeholder="Search your games and consoles…" aria-label="Search retro library">
+        <div class="retro-toolbar-actions"><label class="retro-import-btn">＋ Import game files<input id="retro-rom-import" type="file" multiple hidden accept=".nes,.fds,.unf,.smc,.sfc,.gba,.gb,.gbc,.nds,.n64,.z64,.v64,.iso,.bin,.cue,.chd,.pbp,.cso,.gdi,.cdi,.md,.gen,.sms,.gg,.a26,.a78,.zip,.7z"></label><button class="store-details-btn" id="retro-show-favs">♡ Favourites</button></div>
+      </div>
+      <div class="filter-row retro-library-filters" id="retro-library-filters">
+        <button class="filter active" data-filter="All">All games</button><button class="filter" data-filter="Nintendo">Nintendo</button><button class="filter" data-filter="PlayStation">PlayStation</button><button class="filter" data-filter="Sega">Sega</button><button class="filter" data-filter="Other">Other</button>
+      </div>
+      <div class="retro-game-grid" id="retro-game-library"></div>
+      <p class="catalog-note">Import adds game filenames and metadata to this library; browser sandbox rules mean it does not copy ROMs into HallowOS or install games. Use only games you are legally entitled to use.</p>
+    </div>
+    <div class="retro-panel" id="retro-panel-systems">
+      <div class="retro-toolbar"><input id="retro-system-search" type="search" placeholder="Search consoles…" aria-label="Search systems"><div class="filter-row" id="retro-filters"><button class="filter active" data-filter="All">All systems</button><button class="filter" data-filter="Nintendo">Nintendo</button><button class="filter" data-filter="PlayStation">PlayStation</button><button class="filter" data-filter="Sega">Sega</button><button class="filter" data-filter="Other">Other</button></div></div>
+      <div class="retro-grid" id="retro-catalog"></div>
+      <div class="retro-disclaimer">Compatibility labels are estimates, not verified support on this TV. webOS app availability and performance vary. HallowOS does not bundle emulators, BIOS files or game ROMs.</div>
+    </div>
+    <div class="retro-panel" id="retro-panel-controller">
+      <div class="controller-layout">
+        <div class="install-panel"><span class="eyebrow">INPUT DEVICE</span><h3>Controller profile</h3><p>Connect your controller in the TV's Bluetooth or USB settings, then choose the profile you want HallowOS to remember.</p><label>Controller name<input id="controller-name" placeholder="e.g. DualSense / Xbox Wireless"></label><label>Connection type<select id="controller-connection"><option>Bluetooth</option><option>USB</option><option>TV remote</option></select></label><label>Preferred layout<select id="controller-layout"><option>Xbox layout</option><option>PlayStation layout</option><option>Nintendo layout</option><option>Generic gamepad</option></select></label><button class="primary-action" id="controller-save">Save controller profile</button><p id="controller-status" class="bridge-status">No profile saved yet.</p></div>
+        <div class="install-panel"><span class="eyebrow">BUTTON REFERENCE</span><h3>Standard controls</h3><div class="controller-map"><span>✕ / A <small>Confirm / primary</small></span><span>◯ / B <small>Back / cancel</small></span><span>□ / X <small>Secondary action</small></span><span>△ / Y <small>Menu / special</small></span><span>✚ D-pad <small>Navigate menus</small></span><span>L / R <small>Shoulder actions</small></span></div><p>Actual button mapping is controlled by the emulator. HallowOS stores your preferred layout; it cannot remap gamepad hardware globally.</p></div>
+      </div>
+    </div>
+    <div class="retro-panel" id="retro-panel-activity">
+      <div class="retro-activity-head"><h3>Recently played</h3><button class="store-details-btn" id="retro-clear-history">Clear history</button></div>
+      <div id="retro-history" class="retro-history"></div>
+    </div>
+  </section>
+
+  <section class="page" id="page-themes">
+    <div class="section-head"><div><h2>Theme Studio</h2><p>Make HallowOS yours. Changes are saved locally on this TV.</p></div><span class="pill">PERSONALIZATION</span></div>
+    <div class="theme-layout">
+      <div class="theme-main">
+        <div class="theme-section-head"><div><h3>Choose a visual theme</h3><p>Switch the entire interface palette and atmosphere.</p></div><button class="store-details-btn" id="theme-reset">Reset defaults</button></div>
+        <div class="theme-presets" id="theme-presets">
+          <button class="theme-preset selected" data-theme-choice="hallow"><span class="theme-swatch sw-hallow"></span><b>Hallow</b><small>Midnight purple</small></button>
+          <button class="theme-preset" data-theme-choice="arctic"><span class="theme-swatch sw-arctic"></span><b>Arctic</b><small>Ice blue</small></button>
+          <button class="theme-preset" data-theme-choice="emerald"><span class="theme-swatch sw-emerald"></span><b>Emerald</b><small>Deep green</small></button>
+          <button class="theme-preset" data-theme-choice="sunset"><span class="theme-swatch sw-sunset"></span><b>Sunset</b><small>Warm amber</small></button>
+          <button class="theme-preset" data-theme-choice="mono"><span class="theme-swatch sw-mono"></span><b>Monochrome</b><small>Minimal graphite</small></button>
+          <button class="theme-preset" data-theme-choice="ocean"><span class="theme-swatch sw-ocean"></span><b>Ocean</b><small>Deep teal</small></button>
+        </div>
+        <div class="theme-section-head"><div><h3>Accent colour</h3><p>Choose the highlight colour used for focus and active controls.</p></div><input id="theme-accent" type="color" value="#ad55ff" aria-label="Accent colour"></div>
+        <div class="theme-section-head"><div><h3>Background atmosphere</h3><p>Choose a subtle animated ambient background.</p></div></div>
+        <div class="wallpaper-grid" id="wallpaper-grid">
+          <button class="wallpaper-choice selected" data-wallpaper="aurora"><span class="wallpaper-preview wp-aurora"></span><b>Aurora</b></button>
+          <button class="wallpaper-choice" data-wallpaper="nebula"><span class="wallpaper-preview wp-nebula"></span><b>Nebula</b></button>
+          <button class="wallpaper-choice" data-wallpaper="waves"><span class="wallpaper-preview wp-waves"></span><b>Waves</b></button>
+          <button class="wallpaper-choice" data-wallpaper="grid"><span class="wallpaper-preview wp-grid"></span><b>Cyber Grid</b></button>
+          <button class="wallpaper-choice" data-wallpaper="plain"><span class="wallpaper-preview wp-plain"></span><b>Clean</b></button>
+        </div>
+        <div class="theme-custom-wallpaper"><div><b>Use your own wallpaper</b><small>Choose an image up to 2 MB. It stays in this app's local storage.</small></div><label class="retro-import-btn">Choose image<input id="theme-wallpaper-file" type="file" accept="image/png,image/jpeg,image/webp" hidden></label><button class="store-details-btn" id="theme-clear-wallpaper">Remove image</button></div>
+      </div>
+      <aside class="theme-side">
+        <div class="theme-preview-shell"><div class="theme-preview-top"><span class="preview-logo">H</span><span>HALLOWOS</span><span class="preview-dots">● ● ●</span></div><div class="theme-preview-content"><div class="preview-tile large">✦<b>App Library</b><small>Your apps, one place</small></div><div class="preview-row"><div class="preview-tile">⚙<b>Settings</b></div><div class="preview-tile">🎮<b>Arcade</b></div></div><div class="preview-bar"></div></div></div>
+        <div class="theme-controls">
+          <h3>Interface options</h3>
+          <label class="theme-option"><span><b>Ambient animation</b><small>Slow moving background glow</small></span><input type="checkbox" id="theme-animation" checked></label>
+          <label class="theme-option"><span><b>Compact interface</b><small>Fit more cards on screen</small></span><input type="checkbox" id="theme-compact"></label>
+          <label class="theme-option"><span><b>Reduce motion</b><small>Disable non-essential movement</small></span><input type="checkbox" id="theme-reduce-motion"></label>
+          <label class="theme-option"><span><b>Large focus highlight</b><small>Make remote selection easier to see</small></span><input type="checkbox" id="theme-large-focus"></label>
+          <button class="primary-action" id="theme-apply">Apply &amp; save theme</button>
+          <p id="theme-status" class="bridge-status">Your current theme is saved on this TV.</p>
+        </div>
+      </aside>
+    </div>
+
+    <div class="home-custom-panel">
+      <div class="theme-section-head"><div><h3>Home screen layout</h3><p>Choose which dashboard panels appear and arrange the shortcut tiles.</p></div><span class="pill">LAYOUT</span></div>
+      <div class="home-layout-options">
+        <label class="home-layout-toggle"><input type="checkbox" id="home-show-favourites" checked><span><b>Favourites panel</b><small>Quick-launch shortcuts</small></span></label>
+        <label class="home-layout-toggle"><input type="checkbox" id="home-show-activity" checked><span><b>Live activity panel</b><small>Recent HallowOS events</small></span></label>
+        <label class="home-layout-toggle"><input type="checkbox" id="home-show-services" checked><span><b>Service status panel</b><small>Launcher and app-manager status</small></span></label>
+        <label class="home-layout-toggle"><input type="checkbox" id="home-show-network" checked><span><b>Connection panel</b><small>Network summary</small></span></label>
+      </div>
+      <div class="theme-section-head home-order-head"><div><h3>Shortcut tile order</h3><p>Move tiles up or down to set your dashboard order.</p></div><button class="store-details-btn" id="home-layout-reset">Reset layout</button></div>
+      <div id="home-tile-order" class="home-tile-order"></div>
+      <div class="home-layout-footer"><span id="home-layout-status">Layout changes preview instantly.</span><button class="store-cta" id="home-layout-save">Save home layout</button></div>
+    </div>
+  </section>
+  <section class="page" id="page-settings">
+    <div class="section-head"><div><h2>Settings</h2><p>Local HallowOS preferences. These do not change LG system settings.</p></div></div>
+    <div class="settings-grid">
+      <article class="panel setting"><div><b>Reduce motion</b><p>Use calmer transitions and animations.</p></div><label class="switch"><input type="checkbox" id="reduce-motion"><span></span></label></article>
+      <article class="panel setting"><div><b>Show activity panel</b><p>Keep local launcher events on the home screen.</p></div><label class="switch"><input type="checkbox" id="show-activity" checked><span></span></label></article>
+      <article class="panel setting"><div><b>Large focus outline</b><p>Make the selected item easier to see.</p></div><label class="switch"><input type="checkbox" id="large-focus" checked><span></span></label></article>
+      <article class="panel setting"><div><b>Startup page</b><p>Choose which HallowOS page opens when the app starts.</p></div><select id="startup-page"><option value="home">Home dashboard</option><option value="launcher">Home launcher</option><option value="apps">App library</option><option value="gaming">Gaming hub</option><option value="store">Store</option></select></article>
+      <article class="panel setting"><div><b>Launch full-screen</b><p>Keep the HallowOS interface immersive within the webOS app window.</p></div><span class="pill">WEBOS CONTROLLED</span></article>
+      <article class="panel setting"><div><b>Launcher version</b><p>HallowOS 3.0.0 · webOS web application</p></div><span class="pill">3.0 RELEASE</span></article>
+    </div>
+    <div class="automation-panel">
+      <div class="section-head"><div><h3>Local reminders</h3><p>Schedule a reminder while HallowOS is open. webOS does not keep this page running in the background.</p></div><span class="pill">ON-DEVICE ONLY</span></div>
+      <div class="reminder-form"><input id="reminder-label" maxlength="60" placeholder="Reminder (e.g. Check for updates)"><input id="reminder-time" type="datetime-local"><button class="store-cta" id="reminder-add">＋ Schedule</button></div>
+      <div id="reminder-list" class="reminder-list"><p class="empty-note">No reminders scheduled.</p></div>
+      <small class="micro">Reminders are local to this app and only fire while HallowOS remains open. They are not operating-system notifications or background automation.</small>
+    </div>
+  </section>
+  <section class="page" id="page-network">
+    <div class="section-head"><div><h2>Network</h2><p>Network tools available to a standard webOS app are limited.</p></div></div>
+    <div class="info-grid"><article class="panel info-card"><span class="eyebrow">CONNECTIVITY</span><h3>Not queried</h3><p>This prototype does not request private network permissions or scan your LAN.</p></article><article class="panel info-card"><span class="eyebrow">NEXT STEP</span><h3>Safe diagnostics</h3><p>We can add a user-approved connection test once the supported webOS APIs are confirmed for your firmware.</p></article></div>
+  </section>
+
+  <section class="page" id="page-security">
+    <div class="section-head"><div><h2>Security Center</h2><p>Local privacy checks, connection hygiene and app-boundary information. No hidden scans.</p></div><span class="pill">DEVICE SAFETY</span></div>
+    <div class="security-overview">
+      <div class="security-score-card"><span class="eyebrow">LOCAL CHECKUP</span><div class="security-score" id="security-score">—</div><p id="security-summary">Run a check to review HallowOS settings.</p><button class="store-cta" id="security-run">Run security check</button></div>
+      <div class="security-status-card"><div class="security-status-head"><h3>Check results</h3><button class="store-details-btn" id="security-export">Export report</button></div><div id="security-results"><div class="empty-state">Checks inspect HallowOS settings stored in this app. They do not scan the TV firmware or your home network.</div></div></div>
+    </div>
+    <div class="security-grid">
+      <article class="security-info-card"><span class="eyebrow">APP SANDBOX</span><h3>Standard webOS application</h3><p>HallowOS has no root privileges. This app cannot independently audit protected system files, kernel state or other apps' private data.</p><span class="security-tag neutral">NO ROOT ACCESS</span></article>
+      <article class="security-info-card"><span class="eyebrow">MAC BRIDGE</span><h3>Private LAN only</h3><p>The companion bridge uses a bearer token but currently communicates over HTTP. Use it only on a trusted home network, never expose port 8765 to the internet, and rotate the token if exposed.</p><span class="security-tag warning">HTTP · TRUSTED LAN ONLY</span></article>
+      <article class="security-info-card"><span class="eyebrow">APP INSTALLS</span><h3>Verify before installing</h3><p>HallowOS update packages are checked against the SHA-256 value in the release manifest. A matching hash proves integrity against that manifest, not publisher identity.</p><span class="security-tag neutral">HASH CHECK ENABLED</span></article>
+      <article class="security-info-card"><span class="eyebrow">LG SYSTEM</span><h3>Stock system preserved</h3><p>HallowOS does not replace LG's launcher, modify firmware, or change protected system files.</p><span class="security-tag safe">NO SYSTEM MODIFICATIONS</span></article>
+    </div>
+    <div class="security-actions-panel"><div><h3>Credential housekeeping</h3><p>Forget the saved Mac bridge address and token from this app. The token will no longer be saved automatically in HallowOS 1.4.0.</p></div><button class="store-details-btn danger-action" id="security-forget-bridge">Forget bridge credentials</button></div>
+    <div class="security-footnote">This is a local configuration check, not a penetration test, antivirus scan, firmware audit or guarantee that the TV is secure.</div>
+  </section>
+  <section class="page" id="page-system">
+    <div class="section-head"><div><h2>System</h2><p>Dashboard information for the HallowOS app itself.</p></div></div>
+    <div class="info-grid"><article class="panel info-card"><span class="eyebrow">BUILD</span><h3>0.2.0</h3><p>First interactive multi-page prototype.</p></article><article class="panel info-card"><span class="eyebrow">DEVICE ACCESS</span><h3>Restricted</h3><p>System version, CPU and temperature are not read unless a supported public API is available.</p></article></div>
+  </section>
+
+  <section class="page" id="page-command">
+    <div class="section-head"><div><h2>Command Centre</h2><p>A single view of HallowOS, browser capabilities, storage and connections. Restricted readings are shown as unavailable, never guessed.</p></div><button class="store-cta" id="command-refresh">↻ Refresh diagnostics</button></div>
+    <div class="command-status-strip"><span class="command-live-dot"></span><b id="command-overall">LOCAL DIAGNOSTICS READY</b><small id="command-updated">Not refreshed yet</small></div>
+    <div class="command-metric-grid">
+      <article class="command-metric"><span>APP SESSION</span><b id="cmd-uptime">—</b><small>Time since HallowOS opened</small></article>
+      <article class="command-metric"><span>JAVASCRIPT HEAP</span><b id="cmd-heap">Unavailable</b><small id="cmd-heap-detail">Browser support varies</small></article>
+      <article class="command-metric"><span>LOCAL STORAGE</span><b id="cmd-storage">—</b><small id="cmd-storage-detail">HallowOS preferences estimate</small></article>
+      <article class="command-metric"><span>NETWORK HINT</span><b id="cmd-network">—</b><small id="cmd-network-detail">Browser connectivity only</small></article>
+      <article class="command-metric"><span>INSTALLED APPS</span><b id="cmd-apps">Not scanned</b><small>Entries returned by webOS app manager</small></article>
+      <article class="command-metric"><span>MAC BRIDGE</span><b id="cmd-bridge">Not checked</b><small id="cmd-bridge-detail">Private bridge health check</small></article>
+    </div>
+    <div class="command-columns">
+      <article class="panel command-panel"><div class="panel-heading"><span>DEVICE & RUNTIME</span><span class="panel-kicker">BROWSER-REPORTED</span></div><div id="command-runtime" class="command-runtime"><p>Refresh diagnostics to inspect available runtime information.</p></div></article>
+      <article class="panel command-panel"><div class="panel-heading"><span>ACCESS BOUNDARIES</span><span class="panel-kicker">HONEST STATUS</span></div><div class="command-runtime"><p><i class="command-state-ok"></i> HallowOS application storage</p><p><i class="command-state-ok"></i> Browser performance APIs, when exposed</p><p><i class="command-state-warn"></i> TV CPU/GPU temperature and kernel telemetry are not available to this app</p><p><i class="command-state-warn"></i> Root privileges are not assumed or requested</p><p><i class="command-state-warn"></i> Installed-app discovery depends on webOS service permissions</p></div></article>
+    </div>
+    <div class="command-actions"><button class="store-details-btn" data-go="apps">Manage apps</button><button class="store-details-btn" data-go="store">Homebrew store</button><button class="store-details-btn" data-go="backup">Backup settings</button><button class="store-details-btn" data-go="security">Security checks</button></div>
+  </section>
+
+  <section class="page" id="page-performance">
+    <div class="section-head"><div><h2>Performance Center</h2><p>Measure HallowOS runtime responsiveness and browser-reported resource usage.</p></div><span class="pill">APP DIAGNOSTICS</span></div>
+    <div class="performance-toolbar"><div><span class="eyebrow">LOCAL RUNTIME CHECK</span><p>Measurements come from browser APIs where supported. They are not TV CPU, GPU or temperature readings.</p></div><button class="store-cta" id="performance-run">▶ Run quick test</button></div>
+    <div class="performance-metrics" id="performance-metrics">
+      <article class="performance-metric"><span>UI response</span><b id="perf-response">—</b><small>Not tested yet</small></article>
+      <article class="performance-metric"><span>JavaScript heap</span><b id="perf-heap">—</b><small id="perf-heap-detail">Browser support varies</small></article>
+      <article class="performance-metric"><span>Storage estimate</span><b id="perf-storage">—</b><small id="perf-storage-detail">Not queried yet</small></article>
+      <article class="performance-metric"><span>Resource entries</span><b id="perf-resources">—</b><small>Current page session</small></article>
+    </div>
+    <div class="performance-columns">
+      <article class="performance-panel"><div class="performance-panel-head"><h3>Runtime capabilities</h3><span class="panel-kicker">BROWSER REPORTED</span></div><div id="perf-capabilities"><div class="empty-state">Run a quick test to collect available browser metrics.</div></div></article>
+      <article class="performance-panel"><div class="performance-panel-head"><h3>Performance guidance</h3><span class="panel-kicker">SAFE TUNING</span></div>
+        <div class="performance-tip"><b>Reduce visual effects</b><p>Theme Studio can disable ambient animation and reduce motion to lower visual workload.</p><button class="text-action" data-page-jump="themes">Open Theme Studio</button></div>
+        <div class="performance-tip"><b>Keep the app lean</b><p>Close unused pages, avoid oversized custom wallpapers and remove repositories you no longer use.</p></div>
+        <div class="performance-tip"><b>Know the limits</b><p>webOS sandboxing prevents this app from reliably reading TV temperatures, CPU load, GPU load or system-wide memory.</p></div>
+      </article>
+    </div>
+    <div class="performance-log-panel"><div class="performance-panel-head"><h3>Recent diagnostics</h3><button class="text-action" id="performance-clear">Clear results</button></div><div id="performance-history"><p class="empty-note">No performance tests have been run in this session.</p></div></div>
+    <p class="performance-disclaimer">Tests are on-demand and local. No benchmark data is uploaded. Browser memory and storage estimates may be unavailable or approximate.</p>
+  </section>
+
+  <section class="page" id="page-media">
+    <div class="section-head"><div><h2>Media Center</h2><p>Play compatible audio and video files that you choose from local storage.</p></div><span class="pill">LOCAL PLAYBACK</span></div>
+    <div class="media-toolbar"><label class="file-pick-button">＋ Choose media<input id="media-file-input" type="file" accept="audio/*,video/*" multiple hidden></label><span id="media-file-count" class="panel-kicker">NO MEDIA SELECTED</span></div>
+    <div class="media-layout"><div class="media-player-panel"><div class="media-player-stage" id="media-player-stage"><div class="media-stage-icon">♫</div><h3>Ready when you are</h3><p>Choose a local audio or video file to begin.</p></div><div class="media-now-playing"><div><b id="media-now-title">Nothing playing</b><small id="media-now-type">Local media player</small></div><button id="media-stop" class="store-details-btn">Stop</button></div></div>
+      <aside class="media-library-panel"><div class="performance-panel-head"><h3>Media queue</h3><button class="text-action" id="media-clear">Clear</button></div><div id="media-queue"><div class="empty-state">Your selected media appears here.</div></div></aside></div>
+    <p class="file-manager-note">Playback depends on the TV browser's supported codecs and file permissions. Files are selected by you and are not uploaded.</p>
+  </section>
+  <section class="page" id="page-remote">
+    <div class="section-head"><div><h2>Remote Hub</h2><p>On-screen HallowOS navigation controls designed for Magic Remote and keyboard use.</p></div><span class="pill">REMOTE CONTROLS</span></div>
+    <div class="remote-layout"><div class="remote-device">
+      <div class="remote-screen"><span>HALLOWOS</span><b>CONTROL</b><small>Use the ring or quick keys</small></div>
+      <div class="remote-ring"><button data-remote="up" aria-label="Up">▲</button><button data-remote="left" aria-label="Left">◀</button><button class="remote-ok" data-remote="ok">OK</button><button data-remote="right" aria-label="Right">▶</button><button data-remote="down" aria-label="Down">▼</button></div>
+      <div class="remote-bottom"><button data-remote="back">↶ BACK</button><button data-remote="home">⌂ HOME</button></div>
+    </div><div class="remote-shortcuts"><h3>Quick destinations</h3><div class="remote-shortcut-grid"><button data-go="home">⌂<span>Home</span></button><button data-go="launcher">✦<span>Launcher</span></button><button data-go="apps">▦<span>Apps</span></button><button data-go="media">♫<span>Media</span></button><button data-go="files">▤<span>Files</span></button><button data-go="settings">⚙<span>Settings</span></button><button data-go="performance">⚡<span>Performance</span></button><button data-go="security">⬡<span>Security</span></button></div><p class="file-manager-note">These controls navigate HallowOS only. They do not send infrared, Bluetooth or HDMI-CEC commands to the TV.</p></div></div>
+    <div class="remote-help"><b>Keyboard shortcuts</b><span>Arrow keys: move focus · Enter: select · Escape/Backspace: return to Home</span></div><div class="install-panel remote-audit"><span class="eyebrow">MAGIC REMOTE &amp; INPUT CHECK</span><h3>Navigation self-test</h3><p>Run a local focusability audit, then use your Magic Remote arrows, wheel and OK button to check the highlighted controls. This cannot simulate the physical remote or certify hardware behaviour.</p><button class="store-cta" id="remote-audit-run">Run navigation audit</button><p id="remote-audit-status" class="bridge-status">Not tested yet.</p><div id="remote-audit-results" class="empty-state">The audit checks focusable controls and keyboard event handling inside HallowOS.</div></div>
+  </section>
+  <section class="page" id="page-gaming">
+    <div class="gaming-hero">
+      <div class="gaming-hero-copy"><span class="eyebrow">HALLOWOS · PC GAME STREAMING</span><h2>Steam, on the big screen.</h2><p>Stream your PC games to this LG TV using Moonlight TV and Sunshine. Native decoding and gamepad input stay in the streaming client.</p>
+        <div class="gaming-actions"><button class="store-cta" id="gaming-launch">▶ Launch Moonlight TV</button><button class="store-details-btn" id="gaming-copy-id">Copy Moonlight app ID</button></div>
+        <small id="gaming-launch-status">Moonlight must be installed separately first.</small>
+      </div><div class="gaming-hero-art"><div class="gaming-orbit"></div><div class="gaming-controller">🎮</div><span>LOW-LATENCY GAME STREAMING</span></div>
+    </div>
+    <div class="gaming-grid">
+      <article class="gaming-card gaming-host"><span class="eyebrow">YOUR GAMING PC</span><h3>Sunshine host setup</h3><p>Install Sunshine on the Windows PC that runs Steam, then add Steam Big Picture as an application.</p><a href="https://github.com/LizardByte/Sunshine/releases/latest" target="_blank" rel="noreferrer">Get Sunshine ↗</a><label for="gaming-host-ip">PC local IP address</label><input id="gaming-host-ip" type="text" placeholder="e.g. 192.168.2.100" autocomplete="off"><button class="store-details-btn" id="gaming-save-host">Save PC address</button><small id="gaming-host-status">Stored only on this TV app.</small></article>
+      <article class="gaming-card"><span class="eyebrow">STREAMING CLIENT</span><h3>Moonlight TV</h3><p>Native LG webOS client with hardware-accelerated streaming and support for up to four controllers.</p><a href="https://github.com/mariotaku/moonlight-tv/releases/latest" target="_blank" rel="noreferrer">Official Moonlight TV releases ↗</a><a href="https://repo.webosbrew.org/apps/com.limelight.webos/" target="_blank" rel="noreferrer">Homebrew app listing ↗</a><small>Package ID: <code>com.limelight.webos</code></small></article>
+      <article class="gaming-card"><span class="eyebrow">FIRST CONNECTION</span><h3>Pair once, then play</h3><ol><li>Start Sunshine on your PC.</li><li>Open Moonlight TV on the LG.</li><li>Select your PC and enter the pairing PIN in Sunshine.</li><li>Launch Steam Big Picture from Moonlight.</li></ol></article>
+      <article class="gaming-card"><span class="eyebrow">LOW-LATENCY PROFILE</span><h3>Start stable, then increase quality</h3><div class="gaming-profile"><b>Initial test</b><span>1080p · 60 FPS · 30 Mbps · HEVC/H.265</span></div><div class="gaming-profile"><b>Quality upgrade</b><span>4K · 60 FPS · 50–80 Mbps, only if stable</span></div><p>Use Game Optimizer/Game Mode on the TV. Start with both PC and TV wired to the same router. If the TV's Ethernet link is slower than 5 GHz Wi-Fi, compare both.</p></article>
+    </div>
+    <div class="gaming-card gaming-controls">
+      <span class="eyebrow">CONTROLLER & STREAM PROFILE</span><h3>Quick tuning presets</h3>
+      <div class="gaming-preset-row"><label for="gaming-preset">Streaming preset</label><select id="gaming-preset"><option value="balanced">Balanced · 1080p60 · 30 Mbps</option><option value="quality">Quality · 4K60 · 60 Mbps</option><option value="responsive">Responsive · 1080p60 · 20 Mbps</option></select></div>
+      <div class="gaming-preset-row"><label for="gaming-controller">Controller type</label><select id="gaming-controller"><option>DualSense / PS5</option><option>Xbox Wireless</option><option>8BitDo / Generic Bluetooth</option><option>Other / Not paired</option></select></div>
+      <div class="gaming-profile-output" id="gaming-profile-output">Balanced: start at 1080p, 60 FPS and 30 Mbps. Increase only after a stable test.</div>
+      <button class="store-details-btn" id="gaming-save-profile">Save gaming preferences</button><small id="gaming-profile-status">Preferences are stored locally in HallowOS. Pairing is completed in Moonlight/TV Bluetooth settings.</small>
+    </div>
+    <div class="gaming-warning"><b>Important:</b> HallowOS is the setup/launch hub, not the video transport. The actual low-latency stream is handled by Moonlight TV. No browser-based page can replace its native decoder and streaming protocol. A perfect zero-lag experience cannot be guaranteed; the network, TV decoder, controller connection and PC encoder all affect latency.</div>
+  </section>
+
+  <section class="page" id="page-homeplus">
+    <div class="section-head"><div><h2>Home Studio 3.0</h2><p>Shape your HallowOS dashboard with personal shortcuts and panels.</p></div><span class="pill">PERSONAL WORKSPACE</span></div>
+    <div class="studio-layout">
+      <article class="studio-card"><span class="eyebrow">DASHBOARD PANELS</span><h3>What appears on Home?</h3>
+        <label class="studio-toggle"><span><b>Favourites</b><small>Quick app launch row</small></span><input type="checkbox" id="studio-favourites" checked></label>
+        <label class="studio-toggle"><span><b>Live Activity</b><small>Recent HallowOS events</small></span><input type="checkbox" id="studio-activity" checked></label>
+        <label class="studio-toggle"><span><b>Service Status</b><small>App and bridge status cards</small></span><input type="checkbox" id="studio-services" checked></label>
+        <label class="studio-toggle"><span><b>Network Status</b><small>Browser connectivity summary</small></span><input type="checkbox" id="studio-network" checked></label>
+        <div class="studio-actions"><button class="store-cta" id="studio-save">Save dashboard</button><button class="store-details-btn" id="studio-reset">Reset</button></div><p id="studio-status" class="micro">Preferences are stored locally in this app.</p>
+      </article>
+      <article class="studio-card"><span class="eyebrow">PERSONAL SHORTCUTS</span><h3>Quick launch destinations</h3><div id="studio-shortcuts" class="studio-shortcuts">
+        <button data-go="launcher">✦ App Launcher</button><button data-go="gamecenter">🎮 Gaming Center</button><button data-go="entertainment">▶ Entertainment</button><button data-go="smarthome">⌂ Smart Home</button><button data-go="control">⚙ Control Center</button><button data-go="discover">▤ Repositories</button>
+      </div></article>
+    </div>
+  </section>
+  <section class="page" id="page-discover">
+    <div class="section-head"><div><h2>Repository Manager</h2><p>Manage trusted webOS app catalog sources. Repositories are not automatically trusted.</p></div><span class="pill">APP DISCOVERY</span></div>
+    <div class="repo-manager-layout">
+      <article class="studio-card"><span class="eyebrow">ADD A SOURCE</span><h3>Repository URL</h3><input id="discover-repo-url" type="url" placeholder="https://example.com/repository.json"><button class="store-cta" id="discover-repo-add">＋ Add repository</button><p class="micro">Only HTTPS URLs are accepted. Check the maintainer and package hashes before installing anything.</p>
+      <div class="studio-actions"><button class="store-details-btn" id="discover-export">Export list</button><label class="file-pick-button">Import list<input id="discover-import" type="file" accept="application/json" hidden></label></div></article>
+      <article class="studio-card"><span class="eyebrow">SAVED SOURCES</span><h3>Your repositories</h3><div id="discover-repo-list" class="discover-repo-list"><p class="empty-note">No repositories saved here yet.</p></div></article>
+    </div>
+    <div class="repo-safety-note"><b>Safety note:</b> HallowOS can store and export repository addresses here. Fetching catalog manifests and installing packages still uses the existing Store and Mac bridge workflow, including its HTTPS and SHA-256 checks. A repository URL alone is not proof of trust.</div>
+  </section>
+  <section class="page" id="page-gamecenter">
+    <div class="section-head"><div><h2>Gaming Center</h2><p>Your TV gaming dashboard for Steam streaming, retro systems and installed game apps.</p></div><span class="pill">PLAY HUB</span></div>
+    <div class="gamecenter-hero"><div><span class="eyebrow">PC STREAMING</span><h3>Bring your PC games to the big screen.</h3><p>Open the Steam Gaming Hub to configure Sunshine and launch the native Moonlight TV client.</p><button class="store-cta" data-go="gaming">Open Steam Gaming Hub ↗</button></div><div class="gamecenter-art">🎮</div></div>
+    <div class="gamecenter-grid">
+      <article class="studio-card"><span class="eyebrow">RETRO ARCADE</span><h3>Classic games</h3><p>Browse your game metadata and emulator launch shortcuts.</p><button class="store-cta" data-go="retro">Open Retro Arcade</button></article>
+      <article class="studio-card"><span class="eyebrow">CONTROLLERS</span><h3>Input setup</h3><p>Review saved controller preferences. Actual button mapping belongs to the emulator or streaming client.</p><button class="store-details-btn" data-go="retro">Controller settings ↗</button></article>
+      <article class="studio-card"><span class="eyebrow">INSTALLED GAMES</span><h3>TV game apps</h3><p>Find installed apps that you can launch from webOS.</p><button class="store-details-btn" data-go="apps">Browse installed apps ↗</button></article>
+    </div>
+  </section>
+  <section class="page" id="page-entertainment">
+    <div class="section-head"><div><h2>Entertainment Center</h2><p>One place for local playback and your own media-server front ends.</p></div><span class="pill">WATCH · LISTEN</span></div>
+    <div class="entertainment-grid">
+      <article class="studio-card"><span class="eyebrow">LOCAL MEDIA</span><h3>Media Center</h3><p>Play audio and video files you explicitly select. Browser codec support varies by TV firmware.</p><button class="store-cta" data-go="media">Open Media Center</button></article>
+      <article class="studio-card"><span class="eyebrow">JELLYFIN</span><h3>Your media server</h3><p>Save your Jellyfin server address and open its web interface. For native TV playback, use a supported Jellyfin webOS client if available.</p><input id="jellyfin-url" type="url" placeholder="http://192.168.2.x:8096"><button class="store-details-btn" id="jellyfin-save">Save server address</button><button class="store-cta" id="jellyfin-open">Open Jellyfin ↗</button><small id="jellyfin-status">No server address saved.</small></article>
+      <article class="studio-card"><span class="eyebrow">PLEX</span><h3>Plex media server</h3><p>Open your Plex web interface or TV client. Sign-in and playback are handled by Plex.</p><button class="store-details-btn" id="plex-open">Open Plex Web ↗</button><a href="https://www.plex.tv/" target="_blank" rel="noreferrer">Plex website ↗</a></article>
+    </div>
+    <p class="repo-safety-note">HallowOS does not proxy, re-encode or bypass DRM for streaming services. Media servers and accounts remain under their own apps and security controls.</p>
+  </section>
+  <section class="page" id="page-control">
+    <div class="section-head"><div><h2>Advanced Control Center</h2><p>Run on-demand checks of the HallowOS browser environment and saved integrations.</p></div><span class="pill">LOCAL DIAGNOSTICS</span></div>
+    <div class="control-toolbar"><button class="store-cta" id="control-run">▶ Run diagnostics</button><button class="store-details-btn" id="control-export">Export report</button><span id="control-state">Waiting for a check.</span></div>
+    <div id="control-results" class="control-results"><article class="studio-card"><p class="empty-note">No diagnostics have been run yet.</p></article></div>
+    <div class="repo-safety-note">These checks do not scan firmware, test all LAN devices, inspect private files, or grant root access. They report only information exposed to this ordinary webOS app.</div>
+  </section>
+  <section class="page" id="page-smarthome">
+    <div class="section-head"><div><h2>Smart Home Hub</h2><p>Connect HallowOS to your own Home Assistant dashboard.</p></div><span class="pill">OPTIONAL INTEGRATION</span></div>
+    <div class="smart-home-layout">
+      <article class="studio-card"><span class="eyebrow">HOME ASSISTANT</span><h3>Your home, one shortcut away.</h3><p>Enter your Home Assistant local URL. HallowOS stores the address only and opens the official dashboard in a separate browser window.</p><label for="ha-url">Home Assistant URL</label><input id="ha-url" type="url" placeholder="http://homeassistant.local:8123"><div class="studio-actions"><button class="store-cta" id="ha-save">Save connection</button><button class="store-details-btn" id="ha-open">Open dashboard ↗</button></div><small id="ha-status">No Home Assistant URL saved.</small></article>
+      <article class="studio-card"><span class="eyebrow">PRIVACY & SECURITY</span><h3>Keep control of your credentials</h3><ul><li>HallowOS does not ask for your Home Assistant password or long-lived token.</li><li>Sign in directly on your Home Assistant page.</li><li>Prefer HTTPS when accessing Home Assistant outside your private network.</li><li>Only save a server address you control.</li></ul><a href="https://www.home-assistant.io/" target="_blank" rel="noreferrer">Home Assistant official site ↗</a></article>
+    </div>
+  </section>
+  <section class="page" id="page-developer">
+    <div class="section-head"><div><h2>Developer</h2><p>Developer utilities are planned. This app does not expose a shell.</p></div></div>
+    <div class="info-grid"><article class="panel info-card"><span class="eyebrow">WEBOS DEVELOPER MODE</span><h3>Separate from HallowOS</h3><p>Your existing Developer Mode SSH connection is not automatically available to a sandboxed TV app.</p></article><article class="panel info-card"><span class="eyebrow">SAFE STATUS</span><h3>No commands executed</h3><p>Terminal and root operations remain outside this launcher prototype.</p></article></div>
+  </section>
+  <section class="page" id="page-activity"><div class="section-head"><div><h2>Activity log</h2><p>Events generated by this launcher session.</p></div><button class="action" id="clear-log">Clear log</button></div><div class="panel full-log" id="full-log"></div></section>
+
+  <section class="page" id="page-backup">
+    <div class="section-head"><div><h2>Backup & Restore</h2><p>Export HallowOS preferences and personal setup so you can move them to another install.</p></div><span class="pill">LOCAL DATA</span></div>
+    <div class="backup-grid">
+      <article class="studio-card"><span class="eyebrow">PORTABLE BACKUP</span><h3>Export your HallowOS setup</h3><p>Includes HallowOS local preferences, theme, pinned apps, repository list settings and launcher history where available. Does not include bridge tokens, passwords, media files, ROMs or protected TV data.</p><button class="store-cta" id="backup-export">⇩ Export backup JSON</button><small id="backup-export-status">Your file is generated locally in this app.</small></article>
+      <article class="studio-card"><span class="eyebrow">RESTORE</span><h3>Import a previous backup</h3><p>Choose a HallowOS backup JSON. The file is checked before any settings are changed. Existing supported preferences will be replaced after confirmation.</p><input id="backup-file" type="file" accept="application/json,.json"><button class="store-cta" id="backup-import">＋ Validate & restore</button><small id="backup-import-status">Only backups exported by HallowOS 2.0 or later are accepted.</small></article>
+      <article class="studio-card"><span class="eyebrow">UPDATE RECOVERY</span><h3>Restore pre-update settings</h3><p>HallowOS automatically snapshots supported local preferences before a GitHub update. Restore the most recent snapshot if an update changes your setup.</p><button class="store-cta" id="backup-restore-preupdate">↶ Restore pre-update settings</button><small id="backup-preupdate-status">No pre-update snapshot checked yet.</small></article><article class="studio-card"><span class="eyebrow">DATA HYGIENE</span><h3>Local storage overview</h3><p>Review approximate browser storage use and clear HallowOS settings if you want a fresh start.</p><div class="backup-stat" id="backup-storage">Checking local storage…</div><button class="store-details-btn" id="backup-refresh">↻ Refresh estimate</button><button class="danger-action" id="backup-reset">Reset HallowOS local data</button><small>Reset removes HallowOS preferences from this app only. It does not uninstall apps or reset webOS.</small></article>
+    </div>
+  </section>
+
+  <section class="page" id="page-files">
+    <div class="section-head"><div><h2>File Manager</h2><p>Browse files you explicitly select from this device. Browser sandbox rules still apply.</p></div><span class="pill">LOCAL FILES</span></div>
+    <div class="file-toolbar"><label class="file-pick-button">＋ Add files<input id="file-manager-input" type="file" multiple hidden></label><button class="store-details-btn" id="file-manager-clear">Clear list</button><span id="file-manager-count" class="panel-kicker">0 FILES</span></div>
+    <div class="file-manager-layout"><div class="file-list-panel"><div class="file-list-head"><b>Selected files</b><small>Files are not copied into HallowOS storage</small></div><div id="file-manager-list"><div class="empty-state">Choose files to view their names, sizes and types.</div></div></div>
+      <aside class="file-info-panel"><span class="eyebrow">FILE DETAILS</span><h3 id="file-detail-name">Nothing selected</h3><p id="file-detail-meta">Select a file from the list.</p><div id="file-preview" class="file-preview">▤</div><div class="file-actions"><button id="file-open-media" class="store-cta" disabled>Open in Media Center</button><button id="file-download" class="store-details-btn" disabled>Download copy</button></div></aside></div>
+    <p class="file-manager-note">This app cannot freely browse USB drives or protected TV folders. Use the file picker to grant access to selected files. A webOS file-manager integration would require supported platform APIs and permissions.</p>
+  </section>
+</main>
+<footer><span>HALLOWOS <b>3.0.0</b></span><span id="clock">LOCAL DASHBOARD</span><span>▲ ▼ ◀ ▶ NAVIGATE · OK SELECT · BACK RETURN</span></footer>
+<div class="quick-overlay" id="quick-panel" hidden role="dialog" aria-modal="true" aria-label="Quick settings"><div class="quick-panel-card"><div class="quick-panel-head"><div><span class="eyebrow">HALLOWOS CONTROL</span><h2>Quick settings</h2></div><button id="quick-panel-close" aria-label="Close quick settings">✕</button></div><div class="quick-status-grid"><article><span>LOCAL TIME</span><b id="quick-time">--:--</b></article><article><span>CONNECTION</span><b id="quick-online">Checking</b></article><article><span>APP VERSION</span><b>3.0.0</b></article></div><div class="quick-control-grid"><button data-quick-go="launcher">✦<b>Launcher</b><small>Apps & favourites</small></button><button data-quick-go="gaming">🎮<b>Gaming</b><small>PC streaming</small></button><button data-quick-go="entertainment">▶<b>Entertainment</b><small>Streaming & media</small></button><button data-quick-go="network">⌁<b>Network</b><small>Connection info</small></button><button data-quick-go="themes">◈<b>Appearance</b><small>Themes & wallpaper</small></button><button data-quick-go="settings">⚙<b>Settings</b><small>App preferences</small></button><button data-quick-go="command">▣<b>Command Centre</b><small>System diagnostics</small></button></div><div class="quick-panel-foot"><span>Quick actions change HallowOS only.</span><button id="quick-command-open">Open command palette ↗</button></div></div></div>
+<div class="palette-overlay" id="command-palette" hidden role="dialog" aria-modal="true" aria-label="HallowOS command palette"><div class="palette-box"><div class="palette-head"><span>HALLOWOS COMMAND</span><button id="palette-close" aria-label="Close">✕</button></div><input id="palette-search" type="search" placeholder="Search pages and actions…" autocomplete="off"><div id="palette-results" class="palette-results"></div><p class="palette-hint">↑ ↓ navigate · Enter select · Esc close · Ctrl/⌘ K open</p></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body></html>

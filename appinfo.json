@@ -1,0 +1,12 @@
+{
+  "id": "com.ign1te.hallowos",
+  "version": "3.2.0",
+  "vendor": "IGN1TE",
+  "type": "web",
+  "main": "index.html",
+  "title": "HallowOS",
+  "icon": "assets/icon.png",
+  "largeIcon": "assets/icon.png",
+  "resolution": "1920x1080",
+  "transparent": false
+}
