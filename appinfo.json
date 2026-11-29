@@ -5,8 +5,8 @@
   "type": "web",
   "main": "index.html",
   "title": "HallowOS",
-  "icon": "icon.png",
-  "largeIcon": "icon.png",
+  "icon": "HallowOS-icon.png",
+  "largeIcon": "HallowOS-icon.png",
   "resolution": "1920x1080",
   "transparent": false
 }
