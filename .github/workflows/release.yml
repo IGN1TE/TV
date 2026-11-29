@@ -1,0 +1,50 @@
+name: Build and publish HallowOS release
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install webOS CLI
+        run: npm install --global @webosose/ares-cli
+      - name: Validate app metadata and JavaScript
+        run: |
+          node --check app.js
+          python3 - <<'PY'
+          import json
+          d=json.load(open('appinfo.json'))
+          assert d['id']=='com.ign1te.hallowos'
+          assert d['version']
+          print('Validated', d['id'], d['version'])
+          PY
+      - name: Package webOS app
+        run: ares-package .
+      - name: Prepare release assets
+        id: package
+        run: |
+          IPK=$(find . -maxdepth 1 -type f -name '*.ipk' -print -quit)
+          test -n "$IPK"
+          VERSION=$(python3 -c "import json;print(json.load(open('appinfo.json'))['version'])")
+          cp "$IPK" "HallowOS-${VERSION}.ipk"
+          sha256sum "HallowOS-${VERSION}.ipk" > "HallowOS-${VERSION}.ipk.sha256"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: HallowOS ${{ steps.package.outputs.version }}
+          generate_release_notes: true
+          files: |
+            HallowOS-${{ steps.package.outputs.version }}.ipk
+            HallowOS-${{ steps.package.outputs.version }}.ipk.sha256
